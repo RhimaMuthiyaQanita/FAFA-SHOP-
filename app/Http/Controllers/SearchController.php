@@ -28,7 +28,7 @@ class SearchController extends Controller
             }
 
             $products = Product::active()
-                ->with('primaryImage')
+                ->with('category')
                 ->where(function ($q) use ($keyword) {
                     $q->where('name', 'like', "%{$keyword}%")
                       ->orWhere('description', 'like', "%{$keyword}%")

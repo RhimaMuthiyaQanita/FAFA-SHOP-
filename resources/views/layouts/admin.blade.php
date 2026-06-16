@@ -291,9 +291,7 @@
                 <span class="material-symbols-outlined" style="font-size:1rem; color:#747474;">calendar_today</span>
                 {{ now()->format('d M Y') }}
             </div>
-            <a href="{{ route('profile.edit') }}">
-                <span class="material-symbols-outlined" style="font-size:1.8rem; color:#747474;">account_circle</span>
-            </a>
+            <span class="material-symbols-outlined" style="font-size:1.8rem; color:#747474;">account_circle</span>
         </div>
     </div>
 

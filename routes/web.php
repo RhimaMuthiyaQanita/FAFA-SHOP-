@@ -10,12 +10,13 @@ use App\Http\Controllers\ProfileController;
 // ─── Public ───────────────────────────────────────────────────
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/informasi', [HomeController::class, 'informasi'])->name('informasi');
+Route::get('/bantuan', [HomeController::class, 'bantuan'])->name('bantuan');
 
 // Katalog
 Route::get('/koleksi-hijab',  [ProductController::class, 'hijab'])->name('koleksi.hijab');
 Route::get('/koleksi-buket',  [ProductController::class, 'buket'])->name('koleksi.buket');
 Route::get('/best-seller',    [ProductController::class, 'bestseller'])->name('bestseller');
-Route::get('/produk/{slug}',  [ProductController::class, 'show'])->name('product.show');
+Route::get('/produk/{slug}',  [ProductController::class, 'show'])->name('products.show');
 
 // Search
 Route::get('/cari', [SearchController::class, 'index'])->name('search');
@@ -57,4 +58,5 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('orders/{order}', [\App\Http\Controllers\Admin\OrderController::class, 'show'])->name('orders.show');
     Route::patch('orders/{order}/status', [\App\Http\Controllers\Admin\OrderController::class, 'updateStatus'])->name('orders.status');
 });
+
 require __DIR__ . '/auth.php';

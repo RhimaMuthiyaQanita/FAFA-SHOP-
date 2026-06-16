@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +13,7 @@ class Product extends Model
     protected $fillable = [
         'category_id', 'name', 'slug', 'description', 'material',
         'recommendation', 'price_min', 'price_max', 'price',
-        'stock', 'is_bestseller', 'is_active'
+        'stock', 'is_bestseller', 'is_active', 'image',
     ];
 
     protected $casts = [
@@ -23,16 +24,25 @@ class Product extends Model
         'is_active'     => 'boolean',
     ];
 
-    public function category()      { return $this->belongsTo(Category::class); }
-    public function images()        { return $this->hasMany(ProductImage::class)->orderBy('order'); }
-    public function primaryImage()  { return $this->hasOne(ProductImage::class)->where('is_primary', true); }
-    public function variants()      { return $this->hasMany(ProductVariant::class); }
-    public function wishlists()     { return $this->hasMany(Wishlist::class); }
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function variants()
+    {
+        return $this->hasMany(ProductVariant::class);
+    }
+
+    public function wishlists()
+    {
+        return $this->hasMany(Wishlist::class);
+    }
 
     public function getPrimaryImageUrlAttribute(): string
     {
-        return $this->primaryImage?->image
-            ? asset('storage/' . $this->primaryImage->image)
+        return $this->image
+            ? asset('storage/' . $this->image)
             : asset('images/placeholder.jpg');
     }
 
@@ -45,9 +55,18 @@ class Product extends Model
                ' – Rp ' . number_format($this->price_max, 0, ',', '.');
     }
 
-    public function scopeBestseller($q)   { return $q->where('is_bestseller', true); }
-    public function scopeActive($q)       { return $q->where('is_active', true); }
-    public function scopeByCategory($q, $slug) {
+    public function scopeBestseller($q)
+    {
+        return $q->where('is_bestseller', true);
+    }
+
+    public function scopeActive($q)
+    {
+        return $q->where('is_active', true);
+    }
+
+    public function scopeByCategory($q, $slug)
+    {
         return $q->whereHas('category', fn($c) => $c->where('slug', $slug));
     }
 }

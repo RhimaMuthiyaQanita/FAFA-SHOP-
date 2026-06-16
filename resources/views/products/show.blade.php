@@ -24,20 +24,10 @@
 
                 {{-- Thumbnail kiri --}}
                 <div style="display:flex; flex-direction:column; gap:12px; width:110px; flex-shrink:0;">
-                    @if($product->images->count() > 0)
-                        @foreach($product->images->take(4) as $img)
-                        <div onclick="changeMainImage('{{ asset('storage/' . $img->image) }}', this)"
-                            style="width:110px; height:110px; background:#F5F1EA; border-radius:4px; overflow:hidden; cursor:pointer; border:2px solid transparent;"
-                            class="thumb-item">
-                            <img src="{{ asset('storage/' . $img->image) }}" alt="{{ $product->name }}"
-                                style="width:100%; height:100%; object-fit:cover;">
-                        </div>
-                        @endforeach
-                    @else
-                        @for($i = 0; $i < 4; $i++)
-                        <div style="width:110px; height:110px; background:#F5F1EA; border-radius:4px;"></div>
-                        @endfor
-                    @endif
+                    <div style="width:110px; height:110px; background:#F5F1EA; border-radius:4px; overflow:hidden; border:2px solid #942A59;">
+                        <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}"
+                            style="width:100%; height:100%; object-fit:cover;">
+                    </div>
                 </div>
 
                 {{-- Foto Utama --}}
@@ -49,8 +39,6 @@
 
             {{-- Accordion KIRI --}}
             <div style="margin-top:24px;">
-
-                {{-- Detail Produk --}}
                 <div style="border:1px solid #eee; border-radius:8px; overflow:hidden;">
                     <div onclick="toggleAccordion('detail')"
                         style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; cursor:pointer; background:white;">
@@ -58,7 +46,6 @@
                         <span id="detail-icon" style="font-size:1.2rem; color:#181818;">+</span>
                     </div>
                     <div id="detail-content" style="display:none; padding:16px 20px; background:white; border-top:1px solid #eee; font-size:.875rem; color:#555; line-height:1.7;">
-                        {{-- Sub-section Kain/Motif --}}
                         <div style="margin-top:16px; padding-top:16px; border-top:1px solid #f0f0f0;">
                             <p style="font-weight:700; color:#942A59; margin:0 0 12px;">
                                 {{ $product->category->slug == 'koleksi-hijab' ? 'Kain & Perawatan' : 'Motif Dan Durasi Fresh' }}
@@ -72,10 +59,8 @@
                             <p style="margin:0;">{{ $product->recommendation }}</p>
                             @endif
                         </div>
-
                     </div>
                 </div>
-
             </div>
         </div>
 
@@ -92,14 +77,16 @@
             @if($product->variants->whereNotNull('color')->count() > 0)
             <div style="margin-bottom:20px;">
                 <p style="font-weight:700; font-size:1rem; margin:0 0 12px;">Warna</p>
-                <div style="display:flex; gap:8px;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     @foreach($product->variants->whereNotNull('color')->unique('color') as $variant)
-                    <button onclick="selectColor(this, '{{ $variant->color }}')"
-                        style="width:26px; height:26px; border-radius:50%; background:{{ $variant->color_hex ?? '#ccc' }}; border:2px solid #ddd; cursor:pointer;"
+                    <button
+                        onclick="selectColor(this, '{{ $variant->color }}', '{{ $variant->image ? asset('storage/' . $variant->image) : $product->primary_image_url }}')"
+                        style="width:30px; height:30px; border-radius:50%; background:{{ $variant->color_hex ?? '#ccc' }}; border:2px solid #ddd; cursor:pointer; transition:all .2s;"
                         title="{{ $variant->color }}">
                     </button>
                     @endforeach
                 </div>
+                <p id="selected-color-label" style="font-size:.8rem; color:#747474; margin:8px 0 0;"></p>
             </div>
             @endif
 
@@ -150,7 +137,6 @@
 
             {{-- Accordion KANAN --}}
             <div>
-                {{-- Informasi Lainnya --}}
                 <div style="border:1px solid #eee; border-radius:8px; overflow:hidden;">
                     <div onclick="toggleAccordion('info')"
                         style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; cursor:pointer; background:white;">
@@ -158,8 +144,6 @@
                         <span id="info-icon" style="font-size:1.2rem; color:#942A59;">+</span>
                     </div>
                     <div id="info-content" style="display:none; padding:16px 20px; background:white; border-top:1px solid #eee; font-size:.875rem; color:#555; line-height:1.7;">
-
-                        {{-- Sub-section Pengiriman --}}
                         <div style="margin-top:16px; padding-top:16px; border-top:1px solid #f0f0f0;">
                             <p style="font-weight:700; color:#942A59; margin:0 0 12px;">Pengiriman Dan Pengembalian</p>
                             <p style="margin:0 0 4px;"><strong>Pengiriman:</strong></p>
@@ -167,20 +151,51 @@
                             <p style="margin:0 0 4px;"><strong>Pengembalian:</strong></p>
                             <p style="margin:0;">Barang Yang Belum Dicuci Dan Belum Dipakai Berhak Untuk Dikembalikan Atau Ditukar Dalam Waktu 30 Hari Setelah Pembelian. Barang Yang Berlabel "Final Sale" Tidak Berhak Untuk Dikembalikan Atau Ditukar.</p>
                         </div>
-
                     </div>
                 </div>
             </div>
+
+            {{-- Related Products --}}
+            @if($related->count() > 0)
+            <div style="margin-top:40px;">
+                <h3 style="font-weight:800; font-size:1.1rem; margin-bottom:16px;">Produk Terkait</h3>
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px;">
+                    @foreach($related as $rel)
+                    <a href="{{ route('products.show', $rel->slug) }}" style="text-decoration:none; color:inherit;">
+                        <div style="background:#F5F1EA; border-radius:8px; overflow:hidden; aspect-ratio:1;">
+                            <img src="{{ $rel->primary_image_url }}" alt="{{ $rel->name }}"
+                                style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <p style="font-size:.8rem; font-weight:700; margin:6px 0 2px;">{{ $rel->name }}</p>
+                        <p style="font-size:.8rem; color:#942A59; margin:0;">{{ $rel->price_range }}</p>
+                    </a>
+                    @endforeach
+                </div>
+            </div>
+            @endif
+
         </div>
     </div>
 </div>
 
 @push('scripts')
 <script>
-function changeMainImage(src, el) {
-    document.getElementById('main-image').src = src;
-    document.querySelectorAll('.thumb-item').forEach(t => t.style.border = '2px solid transparent');
-    el.style.border = '2px solid #942A59';
+function selectColor(btn, colorName, imageUrl) {
+    // Reset semua button
+    document.querySelectorAll('.color-btn').forEach(b => {
+        b.style.border = '2px solid #ddd';
+        b.style.transform = 'scale(1)';
+    });
+
+    // Highlight button yang dipilih
+    btn.style.border = '2px solid #942A59';
+    btn.style.transform = 'scale(1.2)';
+
+    // Ganti gambar utama
+    document.getElementById('main-image').src = imageUrl;
+
+    // Tampilkan nama warna
+    document.getElementById('selected-color-label').textContent = 'Warna: ' + colorName;
 }
 
 function toggleAccordion(id) {

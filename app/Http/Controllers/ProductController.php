@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Product;
@@ -10,7 +11,7 @@ class ProductController extends Controller
 {
     public function hijab(Request $request)
     {
-        $query = Product::active()->byCategory('koleksi-hijab')->with('primaryImage');
+        $query = Product::active()->byCategory('koleksi-hijab');
         $query = $this->applyFilters($query, $request);
         $products = $query->paginate(9);
         $category = Category::where('slug', 'koleksi-hijab')->firstOrFail();
@@ -23,7 +24,8 @@ class ProductController extends Controller
         $categories = Category::whereNotIn('slug', ['koleksi-hijab'])->get();
         $selectedCat = $request->category ?? null;
 
-        $query = Product::active()->with(['primaryImage', 'category'])
+        $query = Product::active()
+            ->with('category')
             ->whereHas('category', fn($c) => $c->where('slug', '!=', 'koleksi-hijab'));
 
         if ($selectedCat) {
@@ -38,7 +40,7 @@ class ProductController extends Controller
 
     public function bestseller(Request $request)
     {
-        $query = Product::active()->bestseller()->with('primaryImage');
+        $query = Product::active()->bestseller();
         $query = $this->applyFilters($query, $request);
         $products = $query->paginate(9);
 
@@ -48,15 +50,15 @@ class ProductController extends Controller
     public function show(string $slug)
     {
         $product = Product::active()
-            ->with(['images', 'variants', 'category'])
+            ->with(['variants', 'category'])
             ->where('slug', $slug)
             ->firstOrFail();
 
         $related = Product::active()
             ->where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
-            ->with('primaryImage')
-            ->take(4)->get();
+            ->take(4)
+            ->get();
 
         $isWishlisted = false;
         if (auth()->check()) {

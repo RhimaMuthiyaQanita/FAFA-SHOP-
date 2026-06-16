@@ -36,11 +36,11 @@
     </div>
 
     <div style="display:flex; gap:12px; justify-content:center; padding:32px 0; flex-wrap:wrap;">
-        @foreach($bestsellers as $product)
-        <a href="{{ route('product.show', $product->slug) }}"
+        @foreach($bestsellers as $products)
+        <a href="{{ route('products.show', $products->slug) }}"
             style="flex:1; min-width:0; padding:32px 10px; display:flex; flex-direction:column; gap:12px; cursor:pointer;">
             <div style="background:#F5F1EA; height:340px; border-radius:4px; overflow:hidden; position:relative;">
-                <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}"
+                <img src="{{ $products->primary_image_url }}" alt="{{ $products->name }}"
                     style="width:100%; height:100%; object-fit:cover;">
                 <button onclick="event.preventDefault()"
                     style="position:absolute; top:13px; right:13px; background:none; border:none; cursor:pointer; font-size:1.2rem;">
@@ -49,10 +49,10 @@
             </div>
             <div style="width:260px;">
                 <p style="font-size:.875rem; color:#747474; margin:0 0 4px; font-weight:400;">
-                    {{ strtoupper($product->category->name) }}
+                    {{ strtoupper($products->category->name) }}
                 </p>
                 <p style="font-size:1rem; color:#181818; font-weight:700; margin:0; line-height:20px;">
-                    {{ $product->name }}
+                    {{ $products->name }}
                 </p>
             </div>
         </a>

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Product;
@@ -8,7 +9,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $bestsellers = Product::active()->bestseller()->with('primaryImage')->take(4)->get();
+        $bestsellers = Product::active()->bestseller()->take(4)->get();
         $categories  = Category::with('products')->get();
 
         return view('home', compact('bestsellers', 'categories'));
@@ -17,5 +18,10 @@ class HomeController extends Controller
     public function informasi()
     {
         return view('informasi');
+    }
+
+    public function bantuan()
+    {
+        return view('bantuan');
     }
 }

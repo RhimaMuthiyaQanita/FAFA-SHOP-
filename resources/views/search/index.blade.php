@@ -68,7 +68,7 @@
     <div style="display:grid; grid-template-columns:repeat(3, 270px); gap:26px; justify-content:start;">
         @foreach($products as $product)
         <div style="position:relative;">
-            <a href="{{ route('product.show', $product->slug) }}" style="display:block; text-decoration:none; color:inherit;">
+            <a href="{{ route('products.show', $product->slug) }}" style="display:block; text-decoration:none; color:inherit;">
                 <div style="background:white; border-radius:4px; overflow:hidden;">
                     <div style="background:#F5F1EA; height:250px; position:relative; overflow:hidden;">
                         <img src="{{ $product->primary_image_url }}" alt="{{ $product->name }}"
@@ -177,7 +177,6 @@ function handleInput(value) {
     }, 300);
 }
 
-// Tutup dropdown saat klik di luar
 document.addEventListener('click', function(e) {
     const dropdown = document.getElementById('autocomplete-dropdown');
     const form = document.getElementById('search-form');

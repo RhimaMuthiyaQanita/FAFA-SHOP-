@@ -100,7 +100,7 @@
 
                 {{-- Aksi --}}
                 <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
-                    <a href="{{ route('product.show', $wishlist->product->slug) }}"
+                    <a href="{{ route('products.show', $wishlist->product->slug) }}"
                         style="background:none; border:1px solid #ddd; padding:8px 20px; border-radius:6px; font-size:.85rem; color:#333; text-decoration:none;">
                         <span class="material-symbols-outlined" style="font-size:1rem; vertical-align:middle;">visibility</span>
                     </a>

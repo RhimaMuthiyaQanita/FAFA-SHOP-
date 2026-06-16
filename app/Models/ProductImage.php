@@ -6,7 +6,24 @@ use Illuminate\Database\Eloquent\Model;
 
 class ProductImage extends Model
 {
-    protected $fillable = ['product_id', 'image', 'is_primary', 'order'];
+    protected $fillable = [
+        'product_id',
+        'image',
+        'is_primary',
+        'order',
+    ];
 
-    public function product() { return $this->belongsTo(Product::class); }
+    protected $casts = [
+        'is_primary' => 'boolean',
+    ];
+
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
+
+    public function getUrlAttribute(): string
+    {
+        return asset('storage/' . $this->image);
+    }
 }

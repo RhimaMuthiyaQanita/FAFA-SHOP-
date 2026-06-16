@@ -9,7 +9,7 @@ class WishlistController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Wishlist::with('product.primaryImage')
+        $query = Wishlist::with('product')
             ->where('user_id', auth()->id());
 
         if ($request->filled('sort')) {

@@ -16,7 +16,6 @@
             <div style="width:300px; flex-shrink:0;">
                 <div style="background:white; border:1px solid #eee; border-radius:8px; padding:16px;">
                     <p style="font-weight:700; font-size:1rem; margin:0 0 16px;">Produk Dipilih</p>
-
                     <div id="selected-products" style="display:flex; flex-direction:column; gap:12px; min-height:60px;">
                         <p style="color:#747474; font-size:.85rem; text-align:center; padding:20px 0;" id="empty-msg">
                             Belum ada produk dipilih
@@ -50,13 +49,13 @@
                             <label style="font-size:.85rem; color:#555; display:block; margin-bottom:6px;">Nama</label>
                             <input type="text" name="customer_name" placeholder="Masukkan namamu disini"
                                 value="{{ auth()->user()->name }}"
-                                style="width:100%; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Mulish',sans-serif; font-size:.875rem; outline:none;">
+                                style="width:100%; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Mulish',sans-serif; font-size:.875rem; outline:none; box-sizing:border-box;">
                         </div>
                         <div>
                             <label style="font-size:.85rem; color:#555; display:block; margin-bottom:6px;">No. Handphone</label>
                             <input type="text" name="customer_phone" placeholder="Masukkan nomor handphone disini"
-                                value="{{ auth()->user()->phone }}"
-                                style="width:100%; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Mulish',sans-serif; font-size:.875rem; outline:none;">
+                                value="{{ auth()->user()->phone ?? '' }}"
+                                style="width:100%; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Mulish',sans-serif; font-size:.875rem; outline:none; box-sizing:border-box;">
                         </div>
                     </div>
 
@@ -64,7 +63,7 @@
                         <div>
                             <label style="font-size:.85rem; color:#555; display:block; margin-bottom:6px;">Alamat Pemesan</label>
                             <input type="text" name="address" placeholder="Masukkan alamatmu disini"
-                                style="width:100%; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Mulish',sans-serif; font-size:.875rem; outline:none;">
+                                style="width:100%; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Mulish',sans-serif; font-size:.875rem; outline:none; box-sizing:border-box;">
                         </div>
                         <div>
                             <label style="font-size:.85rem; color:#555; display:block; margin-bottom:6px;">Pilih Pengantaran</label>
@@ -79,7 +78,7 @@
                     <div>
                         <label style="font-size:.85rem; color:#555; display:block; margin-bottom:6px;">Catatan</label>
                         <input type="text" name="notes" placeholder="Masukkan catatanmu disini"
-                            style="width:100%; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Mulish',sans-serif; font-size:.875rem; outline:none;">
+                            style="width:100%; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Mulish',sans-serif; font-size:.875rem; outline:none; box-sizing:border-box;">
                     </div>
                 </div>
 
@@ -89,7 +88,6 @@
 
                     <div style="display:grid; grid-template-columns:1fr auto; gap:16px; align-items:start;">
                         <div style="display:flex; flex-direction:column; gap:12px;">
-
                             <div>
                                 <label style="font-size:.85rem; color:#555; display:block; margin-bottom:6px;">Nama / Kode Produk</label>
                                 <select id="product-select"
@@ -100,8 +98,7 @@
                                     <option value="{{ $product->id }}"
                                         data-name="{{ $product->name }}"
                                         data-price="{{ $product->price }}"
-                                        data-image="{{ $product->primary_image_url }}"
-                                        data-slug="{{ $product->slug }}">
+                                        data-image="{{ $product->primary_image_url }}">
                                         {{ $product->name }} — Rp {{ number_format($product->price, 0, ',', '.') }}
                                     </option>
                                     @endforeach
@@ -110,8 +107,8 @@
 
                             <div>
                                 <label style="font-size:.85rem; color:#555; display:block; margin-bottom:6px;">Jumlah Pemesanan</label>
-                                <input type="number" id="qty-input" min="1" value="1" placeholder="Masukkan jumlah"
-                                    style="width:100%; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Mulish',sans-serif; font-size:.875rem; outline:none;">
+                                <input type="number" id="qty-input" min="1" value="1"
+                                    style="width:100%; padding:10px 14px; border:1px solid #ddd; border-radius:6px; font-family:'Mulish',sans-serif; font-size:.875rem; outline:none; box-sizing:border-box;">
                             </div>
 
                             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
@@ -138,10 +135,27 @@
                                         <option value="Brown">Brown</option>
                                         <option value="Navy">Navy</option>
                                         <option value="Grey">Grey</option>
+                                        <option value="Pink">Pink</option>
+                                        <option value="Hitam">Hitam</option>
+                                        <option value="Moca">Moca</option>
+                                        <option value="Blue">Blue</option>
+                                        <option value="Sage">Sage</option>
+                                        <option value="Maroon">Maroon</option>
+                                        <option value="Coffee">Coffee</option>
+                                        <option value="Coklat">Coklat</option>
+                                        <option value="Lavender">Lavender</option>
+                                        <option value="Steel Blue">Steel Blue</option>
+                                        <option value="Silver Muda">Silver Muda</option>
+                                        <option value="Broken White">Broken White</option>
+                                        <option value="Mauve">Mauve</option>
+                                        <option value="Oatmeal">Oatmeal</option>
+                                        <option value="Ashbrown">Ashbrown</option>
+                                        <option value="Pink Dusty">Pink Dusty</option>
+                                        <option value="Dusty Taupe">Dusty Taupe</option>
+                                        <option value="Pink Baby">Pink Baby</option>
                                     </select>
                                 </div>
                             </div>
-
                         </div>
 
                         {{-- Preview Foto --}}
@@ -228,7 +242,6 @@ function removeProduct(index) {
 
 function renderSelectedProducts() {
     const container = document.getElementById('selected-products');
-    const emptyMsg = document.getElementById('empty-msg');
     const hiddenItems = document.getElementById('hidden-items');
 
     if (orderItems.length === 0) {
@@ -250,7 +263,6 @@ function renderSelectedProducts() {
         </div>
     `).join('');
 
-    // Update hidden inputs
     hiddenItems.innerHTML = orderItems.map((item, i) => `
         <input type="hidden" name="items[${i}][product_id]" value="${item.product_id}">
         <input type="hidden" name="items[${i}][quantity]" value="${item.quantity}">
@@ -264,11 +276,21 @@ function updateTotal() {
     document.getElementById('total-price').textContent = 'Rp. ' + total.toLocaleString('id-ID');
 }
 
-// Validasi sebelum submit
 document.getElementById('order-form').addEventListener('submit', function(e) {
     if (orderItems.length === 0) {
         e.preventDefault();
         alert('Tambahkan minimal 1 produk!');
+        return;
+    }
+
+    const name = document.querySelector('[name="customer_name"]').value;
+    const phone = document.querySelector('[name="customer_phone"]').value;
+    const address = document.querySelector('[name="address"]').value;
+
+    if (!name || !phone || !address) {
+        e.preventDefault();
+        alert('Lengkapi identitas pemesan terlebih dahulu!');
+        return;
     }
 });
 </script>
